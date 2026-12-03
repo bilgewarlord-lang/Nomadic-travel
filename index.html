@@ -172,9 +172,12 @@ html, body { font-family: 'Inter', sans-serif; background: var(--bg); color: var
   cursor: pointer;
 }
 .tour-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+.tour-card-img {
+  width: 100%; height: 180px; object-fit: cover; display: block;
+}
 .tour-card-header {
   background: linear-gradient(135deg, var(--brand-navy), var(--brand-blue));
-  padding: 24px; position: relative;
+  padding: 20px; position: relative;
 }
 .tour-card-dest {
   font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; color: #fff;
@@ -186,6 +189,16 @@ html, body { font-family: 'Inter', sans-serif; background: var(--bg); color: var
   font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
   font-variant-numeric: tabular-nums;
 }
+/* HOTEL SECTION IN MODAL */
+.hotel-section { margin-bottom: 24px; background: var(--bg3); border-radius: 10px; padding: 16px; border: 1px solid var(--border); }
+.hotel-section h4 { font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 700; color: var(--brand-blue); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.hotel-cards { display: flex; flex-direction: column; gap: 10px; }
+.hotel-card { display: flex; gap: 12px; align-items: flex-start; }
+.hotel-card-img { width: 72px; height: 56px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.hotel-card-info { flex: 1; }
+.hotel-card-name { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+.hotel-card-stars { color: var(--brand-gold); font-size: 12px; }
+.hotel-card-desc { font-size: 12px; color: var(--fg3); margin-top: 2px; line-height: 1.4; }
 .tour-card-body { padding: 20px; }
 .tour-meta { display: flex; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
 .tour-meta-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg3); }
@@ -629,6 +642,11 @@ const TOURS = [
     depart: 'Мягмар гараг бүр',
     duration: '4ш5ө',
     hotel: 'Hyatt Centric 5★',
+    img: 'https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=600&q=80',
+    hotels: [
+      { name: 'Hong Kong Skycity Marriott Hotel', stars: '★★★★★', img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&q=80', desc: 'Хонг Конгийн олон улсын нисэх буудалтай шууд холбогдсон 5 одтой зочид буудал. Усан бассейн, спа, олон ресторан. Гантель арлын гайхамшигт байршилд.' },
+      { name: 'South Pacific Hotel', stars: '★★★★', img: 'https://images.unsplash.com/photo-1455587734955-081b22074882?w=200&q=80', desc: 'Wan Chai дүүрэгт байрлах тухтай 4 одтой буудал. Хот төв, Star Ferry, Victoria Harbour-д ойрхон байршилтай.' }
+    ],
     highlights: ['Peak Tram – Викториа оргил', 'Star Ferry – Боомтын үзэмж', 'Hong Kong Disneyland', 'МИАТ шууд нислэг'],
     days: [
       { title: 'Хонг Конг – Ирэлт', desc: '07:15 МИАТ OM297 нислэгээр хөөрч 11:50 Хонг Конгт газардана. Монгол хэлтэй хөтөч тосно. Hyatt Centric-д бүртгүүлж амарна.', food: 'Өдрийн хоол' },
@@ -648,6 +666,13 @@ const TOURS = [
     depart: 'Мягмар гараг бүр',
     duration: '7ш8ө',
     hotel: 'Hyatt Centric 5★ + Тайпад буудал',
+    img: 'https://images.unsplash.com/photo-1555217851-6141535bd771?w=600&q=80',
+    hotels: [
+      { name: 'Hong Kong Skycity Marriott Hotel', stars: '★★★★★', img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&q=80', desc: 'Хонг Конгийн олон улсын нисэх буудалтай шууд холбогдсон 5 одтой буудал. Усан бассейн, спа, олон ресторан.' },
+      { name: 'South Pacific Hotel', stars: '★★★★', img: 'https://images.unsplash.com/photo-1455587734955-081b22074882?w=200&q=80', desc: 'Wan Chai дүүрэгт байрлах 4 одтой тухтай буудал. Хот төв, Star Ferry-д ойрхон.' },
+      { name: 'YOHO Hollywood Roosevelt Hotel', stars: '★★★★★', img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=200&q=80', desc: 'Макаогийн алдарт Hollywood Roosevelt Hotel. Тоглоомын газар, ресторан, спа бүгд нэг дор. Гламур загварын 5 одтой буудал.' },
+      { name: 'Atour Hotel Hengqin International Convention', stars: '★★★★', img: 'https://images.unsplash.com/photo-1455587734955-081b22074882?w=200&q=80', desc: 'Хэнцинь олон улсын конференцийн төвтэй зэргэлдээ байрлах орчин үеийн 4 одтой буудал. The Venetian болон Chimelong-д ойрхон.' }
+    ],
     highlights: ['Викториа оргил + Star Ferry', 'HK Disneyland', 'Далайн гүүрээр Макао', 'The Venetian гондол', 'Гран-при музей'],
     days: [
       { title: 'Улаанбаатар → Хонг Конг', desc: '07:15 МИАТ OM297. Hyatt Centric 5★-д байрлана. Ван Чай дүүргээр зугаалах чөлөөт цаг.', food: 'Өдрийн хоол' },
@@ -670,6 +695,12 @@ const TOURS = [
     depart: 'Лхагва гараг бүр',
     duration: '7ш8ө',
     hotel: 'Heyitang Hotel + Gokurakuyu',
+    img: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=600&q=80',
+    hotels: [
+      { name: 'Dawn Planet Hotel / Liming Planet Hotel', stars: '★★★★', img: 'https://images.unsplash.com/photo-1455587734955-081b22074882?w=200&q=80', desc: 'Бээжин хотын стратегийн байршилд 4 одтой орчин үеийн буудал. Universal Studios болон хот төвтэй ойрхон. Тав тухтай өрөө, өглөөний цай.' },
+      { name: 'Heyitang Hotel Shanghai', stars: '★★★★', img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=200&q=80', desc: 'Шанхайн Olypmic хороолол, Shanghai Disneyland-д ойрхон байрлах 4 одтой буудал. Орчин үеийн өрөө, ресторан, фитнес.' },
+      { name: 'Gokurakuyu Biyun Onsen', stars: '★★★★', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80', desc: 'Шанхай дахь Японы загварын халуун рашаан. Нийтийн рашааны хэсэг, дотоод бассейн, сауна. Ясны өвчин тайлах, биеийг сэргээх.' }
+    ],
     highlights: ['Тэнгэрийн сүм + Аквариум', 'Universal Studios Beijing', 'Gokurakuyu рашаан', 'Shanghai Disneyland', 'Бунд эрэг'],
     days: [
       { title: 'Улаанбаатар → Бээжин', desc: 'Бээжинд газардмагц хөтөч тосож зочид буудалд хүргэнэ.', food: 'Оройн хоол' },
@@ -692,6 +723,12 @@ const TOURS = [
     depart: 'Пүрэв гараг бүр',
     duration: '4ш5ө',
     hotel: '4★ зочид буудал',
+    img: 'https://images.unsplash.com/photo-1538428494232-9c0d8a3ab403?w=600&q=80',
+    hotels: [
+      { name: 'Heyitang Hotel / Joy International Resort', stars: '★★★★', img: 'https://images.unsplash.com/photo-1455587734955-081b22074882?w=200&q=80', desc: 'Shanghai International Tourism Resort-д ойрхон байрлах 4 одтой буудал. Shanghai Joy International Resort Hotel эсвэл Heyitang Hotel — аль алийнх нь тав тух өндөр.' },
+      { name: 'Radisson Blu / Grand Rezen Hotel', stars: '★★★★★', img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&q=80', desc: 'Radisson Blu Shanghai Pudong Jinqiao эсвэл Grand Rezen Hotel — Шанхайн шилдэг 5 одтой буудлууд. Роллс Ройс угтах үйлчилгээ, spа, тансаг ресторанууд.' },
+      { name: 'Gokurakuyu Biyun Onsen', stars: '★★★★', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80', desc: 'Японы загварын халуун рашаан. Нийтийн рашааны хэсэг, дотоод бассейн, сауна. Биеийг сэргээх, амрах зориулалттай.' }
+    ],
     highlights: ['Шууд нислэг', 'Gokurakuyu халуун рашаан', 'Shanghai Disneyland', 'Oriental Pearl Tower', 'Бунд эрэг (The Bund)'],
     days: [
       { title: 'Улаанбаатар → Шанхай + Рашаан', desc: 'Шанхай руу шууд нислэгэр хүрч байрлана. Орой Gokurakuyu Biyun халуун рашаанд амарна.', food: 'Оройн хөнгөн хоол' },
@@ -711,6 +748,11 @@ const TOURS = [
     depart: 'Бямба гараг бүр',
     duration: '7ш8ө',
     hotel: '4★ Шанхай + Тайпа Макао',
+    img: 'https://images.unsplash.com/photo-1555217851-6141535bd771?w=600&q=80',
+    hotels: [
+      { name: 'Heyitang / Joy International + Gokurakuyu', stars: '★★★★', img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=200&q=80', desc: 'Шанхайд халуун рашаан, Disneyland-д ойрхон байрлалтай буудал. Gokurakuyu Biyun Onsen нийтийн рашаан, бассейн, сауна орно.' },
+      { name: 'YOHO Hollywood Roosevelt / Atour Hengqin', stars: '★★★★★', img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=200&q=80', desc: 'Макаод YOHO Hollywood Roosevelt 5★ эсвэл Atour Hengqin 4★. The Venetian, Chimelong-д ойрхон байрлалтай шилдэг буудлууд.' }
+    ],
     highlights: ['Халуун рашаан', 'Shanghai Disneyland', 'Сувдан цамхаг + Бунд', 'The Venetian гондол', 'Гран-при музей'],
     days: [
       { title: 'Улаанбаатар → Шанхай + Рашаан', desc: 'Шанхайд хүрч байрлана. Орой Gokurakuyu Biyun рашаан.', food: 'Оройн хөнгөн хоол' },
@@ -733,6 +775,11 @@ const TOURS = [
     depart: 'Бямба гараг бүр',
     duration: '7ш8ө',
     hotel: '4★ Шанхай + Хонг Конг буудал',
+    img: 'https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=600&q=80',
+    hotels: [
+      { name: 'Heyitang / Joy International + Gokurakuyu', stars: '★★★★', img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=200&q=80', desc: 'Шанхайд халуун рашаан, Disney-д ойрхон. Gokurakuyu Biyun Onsen нийтийн рашаан, бассейн, сауна орно.' },
+      { name: 'Hong Kong Skycity Marriott / South Pacific', stars: '★★★★★', img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&q=80', desc: 'Хонг Конгд Skycity Marriott 5★ (нисэх буудалтай холбоотой) эсвэл South Pacific Hotel 4★ (Wan Chai, хот төвтэй ойрхон).' }
+    ],
     highlights: ['Халуун рашаан', 'Shanghai Disneyland', 'Бунд эрэг', 'Peak Tram + Star Ferry', 'HK Disneyland'],
     days: [
       { title: 'Улаанбаатар → Шанхай + Рашаан', desc: 'Шанхайд хүрч байрлана. Орой рашаан.', food: 'Оройн хөнгөн хоол' },
@@ -755,6 +802,11 @@ const TOURS = [
     depart: 'Баасан гараг бүр',
     duration: '4ш5ө',
     hotel: 'Зочид буудал',
+    img: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=600&q=80',
+    hotels: [
+      { name: 'Dawn Planet Hotel (Liming Planet)', stars: '★★★★', img: 'https://images.unsplash.com/photo-1455587734955-081b22074882?w=200&q=80', desc: 'Бээжин Дасин дүүрэгт байрлах орчин үеийн 4 одтой буудал. Universal Studios Beijing-д ойрхон. Тав тухтай өрөө, өглөөний цай.' },
+      { name: 'Park Inn Radisson Beijing Tongzhou', stars: '★★★★', img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&q=80', desc: 'Радиссоны брэндийн Tongzhou дүүргийн тухтай 4 одтой буудал. Хот төвд ойрхон, орчин үеийн тоноглол бүхий зочид буудал.' }
+    ],
     highlights: ['Тэнгэрийн сүм', 'Бээжингийн аквариум', 'Universal Studios Beijing', 'Харри Поттер + Transformers'],
     days: [
       { title: 'Улаанбаатар → Бээжин', desc: 'Бээжинд газардмагц хөтөч тосно. Буудалд байрлан амрана.', food: 'Оройн хоол' },
@@ -774,6 +826,10 @@ const TOURS = [
     depart: '12 сарын 5, 12, 19, 26',
     duration: '6ш7ө',
     hotel: 'Зочид буудал',
+    img: 'https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=600&q=80',
+    hotels: [
+      { name: 'Си-Ань хотын 4★ буудал', stars: '★★★★', img: 'https://images.unsplash.com/photo-1455587734955-081b22074882?w=200&q=80', desc: 'Хот хэрмийн ойролцоо байрлах буудал. Терракотта армийн музей, Лалын гудамжид ойрхон.' }
+    ],
     highlights: ['Терракотта армийн музей', 'Эртний хот хэрэм', 'Хонхны + Хэнгэргийн цамхаг', 'Лалын гудамж', 'Автомашины салон (нэмэлт)'],
     days: [
       { title: 'Улаанбаатар → Си-Ань', desc: 'Бээжин эсвэл Хөх хотоор дамжин Си-Ань. Хөтөч тосож буудалд хүргэнэ.', food: 'Оройн хоол' },
@@ -795,6 +851,10 @@ const TOURS = [
     depart: 'Лавлана уу',
     duration: '7ш8ө',
     hotel: 'Xinjiang Plaza Holiday Hotel (Саняа 6ш + Бээжин 1ш)',
+    img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80',
+    hotels: [
+      { name: 'Xinjiang Plaza Holiday Hotel', stars: '★★★★', img: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=200&q=80', desc: 'Саняа хотын Яlong Bay эрэгт байрлах. Хувийн эрэг, бассейн, далайн шууд харагдах өрөөнүүд. 6 шөнө Саняад, 1 шөнө Бээжинд.' }
+    ],
     highlights: ['Наньшань – Гуаньинь бурхан хөшөө', 'West Island арлын аялал', 'Atlantis Aquaventure усан парк', 'Далайн эрэг, бассейн', 'Бээжинд 1 шөнө'],
     days: [
       { title: 'УБ → Бээжин → Саняа', desc: 'Бээжингээр дамжин Саняад. Хөтөч тосож буудалд хүргэнэ.', food: '' },
@@ -817,6 +877,11 @@ const TOURS = [
     depart: 'Лавлана уу',
     duration: '3-4 шөнө',
     hotel: 'Порт буудал + Шангри-Ла 5★',
+    img: 'https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=600&q=80',
+    hotels: [
+      { name: 'Шангри-Ла Манжуур 5★', stars: '★★★★★', img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&q=80', desc: '18-р давхрын коктейль парти, усан бассейн, биеийн тамир бүгд үнэгүй. Манжуур хотын хамгийн шилдэг 5 одтой буудал.' },
+      { name: 'Портын зочид буудал', stars: '★★★', img: 'https://images.unsplash.com/photo-1455587734955-081b22074882?w=200&q=80', desc: 'Манжуур хотын төвд байрлах тухтай буудал. Матрешка талбай, Жалайнуур музейд ойрхон.' }
+    ],
     highlights: ['УБ–Манжуур шууд нислэг MR881', 'Матрешка талбай', 'Арслан зааны хүрээлэн', 'Шангри-Ла 5★ коктейль парти', 'Жалайнуурын музей'],
     days: [
       { title: 'Улаанбаатар → Манжуур', desc: '13:20 нислэгээр Манжуурт хүрнэ. Оройн хоолтойгоо тоглолт сонирхоно (Владимир ресторан).', food: 'Оройн хоол' },
@@ -835,6 +900,10 @@ const TOURS = [
     depart: 'Лавлана уу',
     duration: '3-4 шөнө',
     hotel: 'Манжуур хотын буудал',
+    img: 'https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?w=600&q=80',
+    hotels: [
+      { name: 'Манжуур хотын буудал', stars: '★★★★', img: 'https://images.unsplash.com/photo-1455587734955-081b22074882?w=200&q=80', desc: 'Манжуур хотын гол байршилд. Халуун рашаан, сауна, буфет хоол (архи, дарс, пиво үнэгүй) орно.' }
+    ],
     highlights: ['HUNNU AIR 13:20 нислэг', 'Хуримын ордон дурсгалын зураг', 'Гурван улсын урлагийн тоглолт', 'Халуун рашаан + сауна', 'Буфет хоол (архи, дарс үнэгүй)'],
     days: [
       { title: 'УБ → Хайлаар → Манжуур', desc: '13:20 MR851 нислэгээр Хайлаар. Автобусаар Манжуур хотод хүрнэ. 18:00 гурван улсын урлагийн тоглолттой оройн хоол.', food: 'Оройн хоол' },
@@ -853,6 +922,10 @@ const TOURS = [
     depart: 'Ноябрь 19, 26 / 12 сарын 3, 10, 17, 24',
     duration: '5ш5ө',
     hotel: '2–3 ортой зочид буудал',
+    img: 'https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?w=600&q=80',
+    hotels: [
+      { name: '2–3 ортой буудал', stars: '★★★', img: 'https://images.unsplash.com/photo-1455587734955-081b22074882?w=200&q=80', desc: 'Манжуур хотын төвд 2-3 ортой тав тухтай өрөө. Буфет хоол (архи, дарс, пиво үнэгүй) орно. 10 хүн авбал нэг нь үнэгүй!' }
+    ],
     highlights: ['Дүнжингарав дээрээс хөдлөнө', 'Хавиргын боомтоор нэвтрэнэ', 'Манжуур толгой + 45 давхар ресторан', 'Шоппинг (булган шуба!)', '10+1 урамшуулал'],
     days: [
       { title: 'УБ → Хэнтий → Дорнод → Хил', desc: '10:00 Дүнжингарав худалдааны төв. 11:00 автобус хөдөлнө. 18:00 Цэнхэрмандалд зогсож хооллоно. Хавиргын боомтод хүрнэ.', food: '' },
@@ -873,6 +946,7 @@ function renderTours(filter) {
     card.className = 'tour-card reveal';
     if (!show) card.hidden = true;
     card.innerHTML = `
+      ${t.img ? `<img class="tour-card-img" src="${t.img}" alt="${t.dest}" loading="lazy" onerror="this.style.display='none'">` : ''}
       <div class="tour-card-header">
         <div class="tour-badge">${t.badge}</div>
         <div class="tour-card-dest">${t.dest}</div>
@@ -916,7 +990,21 @@ function openTour(id) {
     <div class="modal-info-chip"><strong>Хугацаа</strong>${t.duration}</div>
     <div class="modal-info-chip"><strong>Гарах өдөр</strong>${t.depart}</div>
     <div class="modal-info-chip"><strong>Буудал</strong>${t.hotel}</div>`;
-  document.getElementById('modalItinerary').innerHTML = t.days.map((d,i) => `
+  document.getElementById('modalItinerary').innerHTML = (t.hotels && t.hotels.length ? `
+    <div class="hotel-section">
+      <h4>🏨 Зочид буудал</h4>
+      <div class="hotel-cards">
+        ${t.hotels.map(h => `
+          <div class="hotel-card">
+            <img class="hotel-card-img" src="${h.img}" alt="${h.name}" loading="lazy" onerror="this.style.display='none'">
+            <div class="hotel-card-info">
+              <div class="hotel-card-name">${h.name}</div>
+              <div class="hotel-card-stars">${h.stars}</div>
+              <div class="hotel-card-desc">${h.desc}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>` : '') + t.days.map((d,i) => `
     <div class="itinerary-day">
       <div class="itinerary-day-line">
         <div class="itinerary-day-dot"></div>
