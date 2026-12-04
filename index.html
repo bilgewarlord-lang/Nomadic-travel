@@ -121,8 +121,12 @@ html, body { font-family: 'Inter', sans-serif; background: var(--bg); color: var
 .hero-bg-slide.active { opacity: 1; }
 .hero-bg-overlay {
   position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(135deg, rgba(7,59,76,0.82) 0%, rgba(10,45,61,0.75) 50%, rgba(15,107,143,0.65) 100%);
+  background: none;
 }
+.hero-inner h1, .hero-inner p { text-shadow: 0 2px 10px rgba(0,0,0,.55), 0 1px 2px rgba(0,0,0,.45); }
+.hero-inner .hero-stat-num { color: #FFD23F; text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+.hero-inner .hero-stat-label { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+.hero-inner > div:first-child { background: rgba(20,10,0,.45); backdrop-filter: blur(4px); }
 .hero-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 2; width: 100%; }
 /* Hero slide dots */
 .hero-dots {
@@ -204,7 +208,9 @@ html, body { font-family: 'Inter', sans-serif; background: var(--bg); color: var
 .tour-card-sub { font-size: 13px; color: rgba(255,255,255,.7); margin-top: 4px; }
 .tour-badge {
   position: absolute; top: 16px; right: 16px;
-  background: var(--brand-gold); color: var(--brand-navy);
+  background: linear-gradient(135deg, #FFE9A0 0%, #FFD23F 35%, #F2B705 65%, #D99A00 100%); color: #2C1810;
+  border: 1px solid rgba(255,255,255,.55); box-shadow: 0 2px 10px rgba(242,183,5,.55), inset 0 1px 0 rgba(255,255,255,.6);
+  letter-spacing: .02em; display: inline-flex; align-items: center;
   font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
 }
 .tour-card-body { padding: 20px; }
@@ -493,7 +499,10 @@ html, body { font-family: 'Inter', sans-serif; background: var(--bg); color: var
 }
 .td-back-btn:hover { background: rgba(255,255,255,.25); }
 .td-badge {
-  display: inline-block; background: var(--brand-gold); color: var(--brand-navy);
+  background: linear-gradient(135deg, #FFE9A0 0%, #FFD23F 35%, #F2B705 65%, #D99A00 100%); color: #2C1810;
+  border: 1px solid rgba(255,255,255,.55); box-shadow: 0 2px 10px rgba(242,183,5,.55), inset 0 1px 0 rgba(255,255,255,.6);
+  letter-spacing: .02em; display: inline-flex; align-items: center;
+  
   font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 6px; margin-bottom: 10px;
 }
 .td-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px,4vw,44px); font-weight: 700; color: #fff; }
@@ -850,7 +859,7 @@ html, body { font-family: 'Inter', sans-serif; background: var(--bg); color: var
     </div>
     <div class="features-grid">
       <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div><h3>Монгол хэлтэй хөтөч</h3><p>Аяллын туршид монгол хэлтэй мэргэжлийн хөтөч дагалдан явж таны асуудлыг шийднэ</p></div>
-      <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg></div><h3>Нислэг + Буудал багтсан</h3><p>МИАТ, HUNNU AIR зэрэг шийдэмгий нислэгтэй, 4-5★ зочид буудалд байрлана</p></div>
+      <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.8"><path fill="#fff" stroke="none" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></div><h3>Нислэг + Буудал багтсан</h3><p>МИАТ, HUNNU AIR зэрэг шийдэмгий нислэгтэй, 4-5★ зочид буудалд байрлана</p></div>
       <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div><h3>Хоол хүнс зохицуулсан</h3><p>Өглөөний цай, оройн хоол болон тусгай буфет хоолыг аяллын үнэд оруулсан</p></div>
       <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div><h3>Аяллын даатгал</h3><p>Таны аюулгүй байдлыг хамгаалах аяллын даатгалыг зарим хөтөлбөрт оруулсан</p></div>
       <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#fff" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h3>Тогтмол хуваарь</h3><p>Мягмар, Пүрэв, Бямба, Баасан, Лхагва гараг бүр тогтмол аялал гардаг</p></div>
@@ -1005,7 +1014,7 @@ html, body { font-family: 'Inter', sans-serif; background: var(--bg); color: var
       <span class="mob-nav-icon"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></span>Нүүр
     </a>
     <a class="mob-nav-item" href="#tours" onclick="goHome();setTimeout(()=>document.getElementById('tours').scrollIntoView({behavior:'smooth'}),50);setActiveTab(this)">
-      <span class="mob-nav-icon"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg></span>Аялал
+      <span class="mob-nav-icon"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path fill="currentColor" stroke="none" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span>Аялал
     </a>
     <a class="mob-nav-item" href="#reviews" onclick="goHome();setTimeout(()=>document.getElementById('reviews').scrollIntoView({behavior:'smooth'}),50);setActiveTab(this)">
       <span class="mob-nav-icon"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg></span>Сэтгэгдэл
@@ -1174,6 +1183,23 @@ html, body { font-family: 'Inter', sans-serif; background: var(--bg); color: var
 <div class="toast" id="toast"></div>
 
 <script>
+// ===== ЗАСАХ ГОРИМ (зөвхөн хаягийн ард ?edit гэж бичихэд ажиллана) =====
+const EDIT_MODE = /[?&]edit(\b|=|&|$)/.test(location.search);
+let __ORIG_HTML = null;
+if (EDIT_MODE) {
+  (function () {
+    const skip = ['SCRIPT','STYLE','OPTION','SELECT','TEXTAREA','INPUT','IMG','TITLE','svg','path'];
+    let n = 0;
+    document.body.querySelectorAll('*').forEach(el => {
+      if (skip.includes(el.tagName) || el.closest('svg') || el.closest('#logoIntro')) return;
+      const hasText = [...el.childNodes].some(c => c.nodeType === 3 && c.textContent.trim());
+      if (hasText) el.setAttribute('data-sid', ++n);
+    });
+    __ORIG_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  })();
+}
+function K(...parts) { return EDIT_MODE ? ` data-k="${parts.join('|')}"` : ''; }
+
 // =====================================================================
 //  АЯЛЛЫН МЭДЭЭЛЭЛ — ЭНДЭЭС ӨӨРӨӨ ЗАСНА
 //  Аялал бүр { ... } хаалтын дотор байна. Засахдаа зөвхөн '...' хашилтын
@@ -1823,12 +1849,12 @@ function renderTourDetail(t) {
   // Slideshow initialized after DOM is updated
   initTourSlideshow(t.imgs || (t.img ? [t.img] : []));
   const badgeSvg = t.badge === 'flight'
-    ? '<svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:5px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>Нислэгтэй'
+    ? '<svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px;margin-right:5px;transform:rotate(45deg)"><path fill="currentColor" stroke="none" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>Нислэгтэй'
     : '<svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:5px"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Газраар';
   document.getElementById('tdBadge').innerHTML = badgeSvg;
-  document.getElementById('tdTitle').textContent = t.dest;
-  document.getElementById('tdSub').textContent = t.sub;
-  document.getElementById('tdPriceMain').textContent = t.price;
+  document.getElementById('tdTitle').textContent = t.dest; setK(document.getElementById('tdTitle'),'TOURS',t.id,'dest');
+  document.getElementById('tdSub').textContent = t.sub; setK(document.getElementById('tdSub'),'TOURS',t.id,'sub');
+  document.getElementById('tdPriceMain').textContent = t.price; setK(document.getElementById('tdPriceMain'),'TOURS',t.id,'price');
   document.getElementById('tbTour').value = t.dest + ' ' + t.sub;
 
   // Variant selector
@@ -1851,12 +1877,12 @@ function renderTourDetail(t) {
 
   // Info chips
   document.getElementById('tdInfoRow').innerHTML = `
-    <div class="td-chip"><strong>Хугацаа</strong><span>${t.duration}</span></div>
-    <div class="td-chip"><strong>Гарах өдөр</strong><span>${t.depart}</span></div>
+    <div class="td-chip"><strong>Хугацаа</strong><span${K('TOURS',t.id,'duration')}>${t.duration}</span></div>
+    <div class="td-chip"><strong>Гарах өдөр</strong><span${K('TOURS',t.id,'depart')}>${t.depart}</span></div>
     <div class="td-chip"><strong>Багтаамж</strong><span>Насанд хүрэгч 2+</span></div>`;
 
   // Highlights
-  document.getElementById('tdHighlights').innerHTML = t.highlights.map(h=>`<li>${h}</li>`).join('');
+  document.getElementById('tdHighlights').innerHTML = t.highlights.map((h,i)=>`<li${K('TOURS',t.id,'highlights',i)}>${h}</li>`).join('');
 
   // Itinerary
   document.getElementById('tdItinerary').innerHTML = t.days.map((d,i)=>`
@@ -1867,8 +1893,8 @@ function renderTourDetail(t) {
       </div>
       <div class="td-day-content">
         <div class="td-day-num">${i+1}-р өдөр</div>
-        <div class="td-day-title">${d.title}</div>
-        <div class="td-day-desc">${d.desc}</div>
+        <div class="td-day-title"${K('TOURS',t.id,'days',i,'title')}>${d.title}</div>
+        <div class="td-day-desc"${K('TOURS',t.id,'days',i,'desc')}>${d.desc}</div>
         ${d.food ? `<div class="td-day-food"><svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg> ${d.food}</div>` : ''}
       </div>
     </div>`).join('');
@@ -2049,28 +2075,28 @@ function tourCardHTML(t) {
   return `
       ${t.img ? `<img class="tour-card-img" src="${t.img}" alt="${t.dest}" loading="lazy" onerror="this.style.display='none'">` : ''}
       <div class="tour-card-header">
-        <div class="tour-badge">${t.badge === 'flight' ? '<svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="vertical-align:-1px;margin-right:4px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>Нислэгтэй' : '<svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="vertical-align:-1px;margin-right:4px"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Газраар'}</div>
-        <div class="tour-card-dest">${t.dest}</div>
-        <div class="tour-card-sub">${t.sub}</div>
+        <div class="tour-badge">${t.badge === 'flight' ? '<svg width="13" height="13" viewBox="0 0 24 24" style="vertical-align:-2px;margin-right:5px;transform:rotate(45deg)"><path fill="currentColor" stroke="none" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>Нислэгтэй' : '<svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="vertical-align:-1px;margin-right:4px"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Газраар'}</div>
+        <div class="tour-card-dest"${K('TOURS',t.id,'dest')}>${t.dest}</div>
+        <div class="tour-card-sub"${K('TOURS',t.id,'sub')}>${t.sub}</div>
       </div>
       <div class="tour-card-body">
         <div class="tour-meta">
           <div class="tour-meta-item">
             <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            ${t.depart}
+            <span${K('TOURS',t.id,'depart')}>${t.depart}</span>
           </div>
           <div class="tour-meta-item">
             <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            ${t.duration}
+            <span${K('TOURS',t.id,'duration')}>${t.duration}</span>
           </div>
         </div>
         ${(()=>{
           const nd = getNextDeparture(t);
           return nd ? `<div class="tour-depart-badge"><svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2"/></svg> Ойрын хөдлөх: ${nd}</div>` : '';
         })()}
-        <div class="tour-price">${t.price}</div>
+        <div class="tour-price"${K('TOURS',t.id,'price')}>${t.price}</div>
         <ul class="tour-highlights">
-          ${t.highlights.slice(0,3).map(h=>`<li>${h}</li>`).join('')}
+          ${t.highlights.slice(0,3).map((h,i)=>`<li${K('TOURS',t.id,'highlights',i)}>${h}</li>`).join('')}
         </ul>
         <button class="tour-btn" onclick="openTourPage('${t.id}')">Дэлгэрэнгүй үзэх →</button>
       </div>`;
@@ -2303,11 +2329,11 @@ function newsCardHTML(item, type, showTag) {
     <div class="news-card-img-wrap">
       <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.style.display='none'">
       ${tag}
-      <div class="news-card-title"><div class="news-card-name">${item.name}</div><div class="news-card-en">${sub}</div></div>
+      <div class="news-card-title"><div class="news-card-name"${K(type==='tip'?'NEWS_TIPS':'NEWS_INFO',item.id,'name')}>${item.name}</div><div class="news-card-en">${sub}</div></div>
     </div>
     <div class="tour-card-body">
       ${season}
-      <div class="news-card-text">${item.short}</div>
+      <div class="news-card-text"${K(type==='tip'?'NEWS_TIPS':'NEWS_INFO',item.id,'short')}>${item.short}</div>
       <button class="tour-btn" onclick="event.stopPropagation();${onclick}">Дэлгэрэнгүй унших →</button>
     </div>
   </div>`;
@@ -2360,12 +2386,13 @@ function openNewsItem(type, id, noPush) {
   if (!noPush) history.pushState(null, '', '#' + type + '-' + id);
   document.getElementById('ndHero').style.backgroundImage = `url('${item.img}')`;
   document.getElementById('ndTag').innerHTML = `<span class="news-tag ${type === 'tip' ? 'tip' : ''}">${type === 'tip' ? 'Зөвлөгөө' : 'Мэдээлэл'}</span>`;
-  document.getElementById('ndTitle').textContent = (type === 'tip' && item.icon ? item.icon + ' ' : '') + item.name;
-  document.getElementById('ndLead').textContent = item.short;
-  document.getElementById('ndFacts').innerHTML = (item.facts || []).map(f =>
-    `<div class="td-chip"><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join('');
-  document.getElementById('ndSections').innerHTML = (item.sections || []).map(s =>
-    `<div class="nd-section"><h3>${s.h}</h3>${s.p ? `<p>${s.p}</p>` : ''}${s.list ? `<ul>${s.list.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}</div>`).join('');
+  document.getElementById('ndTitle').textContent = item.name; setK(document.getElementById('ndTitle'), type==='tip'?'NEWS_TIPS':'NEWS_INFO', item.id, 'name');
+  if (type === 'tip' && item.icon) document.getElementById('ndTag').insertAdjacentHTML('beforeend', ' <span style="font-size:22px;vertical-align:middle">' + item.icon + '</span>');
+  document.getElementById('ndLead').textContent = item.short; setK(document.getElementById('ndLead'), type==='tip'?'NEWS_TIPS':'NEWS_INFO', item.id, 'short');
+  document.getElementById('ndFacts').innerHTML = (item.facts || []).map((f, fi) =>
+    `<div class="td-chip"><strong${K(type==='tip'?'NEWS_TIPS':'NEWS_INFO',item.id,'facts',fi,0)}>${f[0]}</strong><span${K(type==='tip'?'NEWS_TIPS':'NEWS_INFO',item.id,'facts',fi,1)}>${f[1]}</span></div>`).join('');
+  document.getElementById('ndSections').innerHTML = (item.sections || []).map((s, si) =>
+    `<div class="nd-section"><h3${K(type==='tip'?'NEWS_TIPS':'NEWS_INFO',item.id,'sections',si,'h')}>${s.h}</h3>${s.p ? `<p${K(type==='tip'?'NEWS_TIPS':'NEWS_INFO',item.id,'sections',si,'p')}>${s.p}</p>` : ''}${s.list ? `<ul>${s.list.map((l, li) => `<li${K(type==='tip'?'NEWS_TIPS':'NEWS_INFO',item.id,'sections',si,'list',li)}>${l}</li>`).join('')}</ul>` : ''}</div>`).join('');
   const ww = document.getElementById('ndWeatherWrap');
   if (item.weather && CITIES[item.weather]) {
     ww.style.display = '';
@@ -2397,6 +2424,99 @@ function routeFromHash() {
 }
 
 routeFromHash();
+
+// ===== ЗАСАХ ГОРИМЫН ХЭРЭГСЭЛ =====
+let editOn = false, editDirty = false;
+const editedSids = new Set();
+function setK(el, ...parts) { if (EDIT_MODE) el.setAttribute('data-k', parts.join('|')); }
+
+function editableEls() { return document.querySelectorAll('[data-sid],[data-k]'); }
+function applyEditable() {
+  editableEls().forEach(el => {
+    if (editOn) el.setAttribute('contenteditable', 'true'); else el.removeAttribute('contenteditable');
+  });
+  document.body.classList.toggle('editing', editOn);
+}
+function toggleEdit() {
+  editOn = !editOn;
+  applyEditable();
+  document.getElementById('editToggle').textContent = editOn ? '✏️ Засах: АСААЛТТАЙ' : '✏️ Засах: УНТРААЛТТАЙ';
+  document.getElementById('editHint').textContent = editOn
+    ? 'Бичвэр дээр дараад шууд засна. Өөр хуудас руу шилжихдээ засахыг унтраа.'
+    : 'Хуудсаар шилжиж болно. Засахын тулд дээрх товчийг асаа.';
+}
+function setDataPath(k, value) {
+  const p = k.split('|');
+  const arr = EDIT_DATA[p[0]]; if (!arr) return;
+  let obj = arr.find(x => x.id === p[1]); if (!obj) return;
+  const keys = p.slice(2);
+  for (let i = 0; i < keys.length - 1; i++) { obj = obj[keys[i]]; if (obj == null) return; }
+  obj[keys[keys.length - 1]] = value;
+}
+function saveEdited() {
+  const doc = new DOMParser().parseFromString(__ORIG_HTML, 'text/html');
+  editedSids.forEach(id => {
+    const live = document.querySelector(`[data-sid="${id}"]`);
+    const orig = doc.querySelector(`[data-sid="${id}"]`);
+    if (live && orig) {
+      const c = live.cloneNode(true);
+      c.querySelectorAll('[contenteditable]').forEach(x => x.removeAttribute('contenteditable'));
+      orig.innerHTML = c.innerHTML;
+    }
+  });
+  doc.querySelectorAll('[data-sid]').forEach(x => x.removeAttribute('data-sid'));
+  const sc = [...doc.querySelectorAll('script')].find(s => s.textContent.includes('const TOURS = ['));
+  let txt = sc.textContent;
+  Object.keys(EDIT_DATA).forEach(name => {
+    const start = txt.indexOf(`const ${name} = [`);
+    const end = txt.indexOf('\n];', start);
+    if (start < 0 || end < 0) return;
+    const json = JSON.stringify(EDIT_DATA[name], (k, v) => k.startsWith('_') ? undefined : v, 2).replace(/<\//g, '<\\/');
+    txt = txt.slice(0, start) + `const ${name} = ` + json + ';' + txt.slice(end + 3);
+  });
+  sc.textContent = txt;
+  const html = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], {type: 'text/html'}));
+  a.download = 'index.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  editDirty = false;
+  showToast('✅ Хадгаллаа! Татагдсан index.html файлаар хуучин файлаа солиорой.');
+}
+const EDIT_DATA = { TOURS, NEWS_INFO, NEWS_TIPS };
+
+if (EDIT_MODE) {
+  const st = document.createElement('style');
+  st.textContent = `#editBar{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:100000;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:#1A0F00;color:#fff;padding:10px 12px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);font:13px/1.4 Inter,sans-serif;max-width:calc(100vw - 24px)}
+#editBar button{border:none;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px}
+#editToggle{background:#C9941A;color:#1A0F00}#editSave{background:#fff;color:#1A0F00}
+#editHint{opacity:.75;font-size:12px;max-width:260px}
+body.editing [contenteditable="true"]{outline:1px dashed rgba(201,148,26,.7);outline-offset:2px;cursor:text}
+body.editing [contenteditable="true"]:focus{outline:2px solid #C9941A;background:rgba(201,148,26,.08)}
+@media(min-width:901px){#editBar{bottom:20px}}`;
+  document.head.appendChild(st);
+  const bar = document.createElement('div');
+  bar.id = 'editBar';
+  bar.innerHTML = `<button id="editToggle" onclick="toggleEdit()"></button><button id="editSave" onclick="saveEdited()">💾 Хадгалах</button><span id="editHint"></span>`;
+  document.body.appendChild(bar);
+  toggleEdit();
+  new MutationObserver(() => { if (editOn) editableEls().forEach(el => { if (!el.hasAttribute('contenteditable')) el.setAttribute('contenteditable', 'true'); }); })
+    .observe(document.body, {childList: true, subtree: true});
+  document.addEventListener('click', e => {
+    if (!editOn || e.target.closest('#editBar')) return;
+    if (e.target.closest('[contenteditable="true"]')) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (editOn && e.key === 'Enter' && e.target.closest && e.target.closest('[data-k]')) e.preventDefault();
+  }, true);
+  document.addEventListener('input', e => {
+    const k = e.target.closest && e.target.closest('[data-k]');
+    if (k) { setDataPath(k.getAttribute('data-k'), k.innerText.replace(/\s*\n\s*/g, ' ').trim()); editDirty = true; return; }
+    const s = e.target.closest && e.target.closest('[data-sid]');
+    if (s) { editedSids.add(s.getAttribute('data-sid')); editDirty = true; }
+  }, true);
+  window.addEventListener('beforeunload', e => { if (editDirty) { e.preventDefault(); e.returnValue = ''; } });
+}
 </script>
 </body>
 </html>
